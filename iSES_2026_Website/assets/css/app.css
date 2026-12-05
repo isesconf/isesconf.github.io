@@ -1680,3 +1680,121 @@ tr:last-child td{
     color: #0d1220;
     border-color: #93c5fd;
 }
+
+
+/* Best Technical Paper Awards */
+
+.home-paper-awards {
+    position: relative;
+    overflow: hidden;
+    margin-top: 18px;
+    padding: 16px 12px;
+    border: 1.5px solid #e9b949;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        rgba(233, 185, 73, 0.12),
+        rgba(233, 185, 73, 0.02)
+    );
+    text-align: center;
+    color: inherit;
+    animation: award-glow 2.5s ease-in-out infinite;
+}
+
+/* Animated shimmer */
+.home-paper-awards::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 215, 100, 0.15),
+        transparent
+    );
+    transform: skewX(-20deg);
+    animation: award-shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Award heading */
+.home-paper-awards__title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #e9b949;
+    margin: 0 0 10px;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Prize name */
+.home-paper-awards__prize {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: inherit;
+    margin-bottom: 8px;
+}
+
+/* Award description */
+.home-paper-awards p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: inherit;
+    margin: 0 0 10px;
+}
+
+/* Sponsor acknowledgement */
+.home-paper-awards__sponsor {
+    font-size: 0.75rem;
+    color: inherit;
+    opacity: 0.8;
+}
+
+/* Animated trophy */
+.award-trophy {
+    display: inline-block;
+    margin-right: 4px;
+    animation: trophy-pulse 2s ease-in-out infinite;
+}
+
+/* Glowing border */
+@keyframes award-glow {
+    0%, 100% {
+        box-shadow: 0 0 4px rgba(233, 185, 73, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(233, 185, 73, 0.5);
+    }
+}
+
+/* Moving light effect */
+@keyframes award-shimmer {
+    0% {
+        left: -120%;
+    }
+    50%, 100% {
+        left: 160%;
+    }
+}
+
+/* Trophy animation */
+@keyframes trophy-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .home-paper-awards,
+    .home-paper-awards::before,
+    .award-trophy {
+        animation: none;
+    }
+}
