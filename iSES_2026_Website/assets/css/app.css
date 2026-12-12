@@ -1798,3 +1798,177 @@ tr:last-child td{
         animation: none;
     }
 }
+
+/* Additional program page colors — append after existing schedule CSS */
+@media screen {
+  .schedule-wrap .program-section-heading {
+    color: #8cc7ff;
+    border-bottom: 2px solid #344e69;
+    padding-bottom: .55rem;
+  }
+  .schedule-wrap .program-section-subheading { color: #b6c8df; }
+  .schedule-wrap #pre-conference-tutorials .program-section-heading {
+    color: #70dcc4;
+    border-color: #34665e;
+  }
+  .schedule-wrap .presentation-template-box {
+    background: #1b3049;
+    border: 1px solid #466584;
+    border-left: 4px solid #8cc7ff;
+    border-radius: 8px;
+    color: #e8eef8;
+  }
+  .schedule-wrap .presentation-template-box h3 { color: #8cc7ff; }
+  .schedule-wrap .presentation-template-box p { color: #e8eef8; }
+  .schedule-wrap .presentation-download {
+    background: #274766;
+    color: #f1f6ff;
+    border: 1px solid #8cc7ff;
+  }
+  .schedule-wrap .presentation-download:hover,
+  .schedule-wrap .presentation-download:focus-visible { background: #8cc7ff; color: #101827; }
+  .schedule-wrap .program-navigation a {
+    background: #1b3049;
+    color: #8cc7ff;
+    border: 1px solid #466584;
+  }
+  .schedule-wrap .program-navigation a[href="#pre-conference-tutorials"] {
+    background: #183a3a; color: #70dcc4; border-color: #70dcc4;
+  }
+  .schedule-wrap .program-navigation a:hover,
+  .schedule-wrap .program-navigation a:focus-visible { background: #345675; color: #fff; outline: 2px solid #8cc7ff; outline-offset: 2px; }
+  #pre-conference-tutorials .schedule-table-wrapper {
+    --tutorial-accent: #70dcc4;
+    --tutorial-tint: #183a3a;
+  }
+  #pre-conference-tutorials .schedule-table-wrapper:nth-of-type(even) {
+    --tutorial-accent: #c5a9ff;
+    --tutorial-tint: #302747;
+  }
+  #pre-conference-tutorials .tutorial-schedule-table {
+    background: #151e30; color: #e8eef8; border-color: #34435a;
+  }
+  #pre-conference-tutorials .tutorial-schedule-table .header-row-1 {
+    background: var(--tutorial-tint); color: var(--tutorial-accent);
+    border-left: 4px solid var(--tutorial-accent);
+    font-size: 1.2rem; font-weight: 700;
+  }
+  #pre-conference-tutorials .tutorial-schedule-table thead .time-header,
+  #pre-conference-tutorials .tutorial-schedule-table thead .room-header {
+    background: #203954; color: #e0ecfa; border-color: #34435a;
+  }
+  #pre-conference-tutorials .tutorial-schedule-table tbody td {
+    background: #151e30; color: #e8eef8; border-color: #34435a;
+  }
+  #pre-conference-tutorials .tutorial-schedule-table tbody tr:nth-child(even) td { background: #1b293e; }
+  #pre-conference-tutorials .tutorial-schedule-table .tutorial-time {
+    color: var(--tutorial-accent); font-size: 1.1rem; font-weight: 700;
+  }
+  #pre-conference-tutorials .speaker-name { color: var(--tutorial-accent); font-weight: 700; }
+  #pre-conference-tutorials .speaker-designation { color: #d7e5f5; }
+  #pre-conference-tutorials .speaker-affiliation { color: #b6c8df; }
+  #pre-conference-tutorials .tutorial-schedule-table .tutorial-title { color: #f1f5fc; font-weight: 600; }
+  #pre-conference-tutorials .tutorial-speaker + .tutorial-speaker { border-top: 1px solid #34435a; padding-top: .55rem; margin-top: .55rem; }
+  .schedule-wrap .program-note {
+    background: #30291e; border: 1px solid #685438; border-left: 4px solid #f6c477;
+    color: #f8e7cc;
+  }
+  .schedule-wrap .program-note p { color: #f8e7cc; }
+  .schedule-wrap .program-note strong { color: #f6c477; }
+}
+
+/* iSES program schedule: append to app.css */
+#technical-program {
+  --ag-surface: #151e30;
+  --ag-header: #1b293e;
+  --ag-border: #34435a;
+  --ag-text: #e8eef8;
+  --ag-muted: #b6c8df;
+  --ag-accent: #8cc7ff;
+  color: var(--ag-text);
+}
+#technical-program .agenda-day { margin: 0 0 3rem; scroll-margin-top: 1.5rem; }
+#technical-program .agenda-day-heading { background: #203954; color: #fff; padding: .85rem 1.1rem; margin: 0 0 1rem; font-size: 1.2rem; line-height: 1.5; border-radius: 8px; }
+#technical-program .agenda-day-heading span { font-weight: 400; margin-left: .65rem; }
+#technical-program .agenda-event { display: grid; grid-template-columns: 10rem minmax(0,1fr); gap: .85rem; margin-bottom: .55rem; align-items: center; }
+#technical-program .agenda-time { font-size: 1.1rem; font-weight: 700; color: #e0ecfa; padding: .65rem .15rem; line-height: 1.5; }
+#technical-program .agenda-common { padding: .7rem 1rem; background: var(--ag-surface); border: 1px solid var(--ag-border); border-radius: 7px; color: var(--ag-text); line-height: 1.55; }
+#technical-program .agenda-break { background: #131b2a; color: var(--ag-muted); }
+#technical-program .agenda-keynote { background: #192b43; border-left: 3px solid var(--ag-accent); color: #f1f6ff; }
+#technical-program .agenda-ceremony, #technical-program .agenda-social { border-left: 3px solid #d2b478; }
+#technical-program .agenda-kicker { display: none; }
+#technical-program .agenda-event-parallel { grid-template-columns: minmax(0,1fr); gap: 0; margin: 1.5rem 0; align-items: start; }
+#technical-program .agenda-event-parallel > .agenda-time { background: #203954; color: #d7e8fa; border-radius: 8px 8px 0 0; padding: .65rem 1rem .1rem; }
+#technical-program .agenda-parallel { min-width: 0; }
+#technical-program .agenda-parallel h4 { background: #203954; color: #fff; padding: .2rem 1rem .8rem; margin: 0 0 .75rem; font-size: 1.15rem; border-radius: 0 0 8px 8px; line-height: 1.5; }
+#technical-program .agenda-parallel h4 span { font-size: .82rem; font-weight: 400; margin-left: .65rem; color: #c3d5eb; }
+#technical-program .agenda-rooms { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }
+#technical-program .agenda-room { border: 1px solid var(--ag-border); border-radius: 9px; margin: 0; background: var(--ag-surface); color: var(--ag-text); overflow: hidden; overflow-wrap: anywhere; }
+#technical-program .agenda-room-heading { padding: .85rem 1.1rem; background: var(--ag-header); border-bottom: 1px solid var(--ag-border); }
+#technical-program .agenda-room-meta { display: block; font-size: .82rem; color: var(--ag-muted); line-height: 1.5; }
+#technical-program .agenda-room-location { font-size: 1.15rem; font-weight: 700; color: var(--ag-text); line-height: 1.5; margin-bottom: .2rem; }
+#technical-program .agenda-track { display: block; font-weight: 700; color: var(--ag-accent); margin: .2rem 0; line-height: 1.5; }
+#technical-program .agenda-room-body { padding: .8rem 1.1rem; line-height: 1.55; }
+#technical-program .agenda-chairs { margin-bottom: .75rem; padding-bottom: .65rem; border-bottom: 1px solid var(--ag-border); }
+#technical-program .agenda-chairs strong, #technical-program .agenda-room-body h5 { color: var(--ag-accent); font-size: .85rem; font-weight: 700; }
+#technical-program .agenda-chairs p { margin: .15rem 0 0; color: var(--ag-text); }
+#technical-program .agenda-room-body h5 { margin: .4rem 0; }
+#technical-program .agenda-papers { list-style: none; padding: 0; margin: 0; }
+#technical-program .agenda-papers li { display: grid; grid-template-columns: 3.5rem minmax(0,1fr); gap: .6rem; padding: .48rem 0; border-top: 1px solid #29374b; color: var(--ag-text); }
+#technical-program .agenda-paper-id { font-weight: 700; color: var(--ag-accent); font-variant-numeric: tabular-nums; }
+#technical-program .agenda-room-ss .agenda-track { color: #a9d9c7; }
+#technical-program .agenda-room-student .agenda-track { color: #e5c99b; }
+@media(max-width:700px) {
+  #technical-program .agenda-event { grid-template-columns: minmax(0,1fr); gap: .15rem; }
+  #technical-program .agenda-time { padding: .3rem .15rem; }
+  #technical-program .agenda-day-heading span { display: block; margin: 0; }
+  #technical-program .agenda-room-heading, #technical-program .agenda-room-body { padding: .75rem; }
+  #technical-program .agenda-papers li { grid-template-columns: 2.8rem minmax(0,1fr); gap: .4rem; }
+}
+@media print {
+  #technical-program { --ag-surface:#fff; --ag-header:#f2f4f7; --ag-border:#bfc8d2; --ag-text:#182333; --ag-muted:#34435a; --ag-accent:#203954; }
+  #technical-program .agenda-event { display: block; }
+  #technical-program .agenda-day-heading, #technical-program .agenda-event-parallel > .agenda-time, #technical-program .agenda-parallel h4, #technical-program .agenda-common { background:#f2f4f7; color:#182333; }
+  #technical-program .agenda-parallel h4 span, #technical-program .agenda-room-ss .agenda-track, #technical-program .agenda-room-student .agenda-track { color:#203954; }
+  #technical-program .agenda-papers li { border-color:#d5dbe3; }
+  #technical-program .program-back-top { display:none; }
+  #technical-program .agenda-room-heading, #technical-program .agenda-chairs { break-after:avoid; }
+  #technical-program .agenda-papers li { break-inside:avoid; }
+}
+#pre-conference-tutorials .tutorial-time { font-size: 1.1rem; font-weight: 700; }
+@media print { #technical-program .agenda-time { color: #182333; } }
+#technical-program .agenda-room-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem 1rem; margin:0 0 .85rem; background:var(--ag-surface); border:1px solid var(--ag-border); border-radius:8px; scroll-margin-top:6rem; }
+#technical-program .agenda-room-nav-label { color:var(--ag-muted); font-size:.9rem; font-weight:600; margin-right:.25rem; }
+#technical-program .agenda-room-nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.35rem .9rem; border:1px solid #466584; border-radius:6px; background:#203954; color:#e8eef8; font-size:1rem; font-weight:700; text-decoration:none; }
+#technical-program .agenda-room-nav a:hover, #technical-program .agenda-room-nav a:focus-visible { background:#345675; color:#fff; outline:2px solid var(--ag-accent); outline-offset:2px; }
+#technical-program .agenda-room { scroll-margin-top:6rem; }
+#technical-program .agenda-room:target { border-color:var(--ag-accent); box-shadow:0 0 0 2px var(--ag-accent); }
+#technical-program .agenda-room-return { text-align:right; margin-top:.75rem; }
+#technical-program .agenda-room-return a { color:var(--ag-accent); font-size:.85rem; text-decoration:underline; }
+@media print { #technical-program .agenda-room-nav, #technical-program .agenda-room-return { display:none; } #technical-program .agenda-room:target { box-shadow:none; } }
+
+/* Color accents retain the dark theme and existing room navigation. */
+@media screen {
+  #technical-program .agenda-room-number-1 { --room-accent:#8cc7ff; --room-tint:#1b3049; }
+  #technical-program .agenda-room-number-2 { --room-accent:#70dcc4; --room-tint:#183a3a; }
+  #technical-program .agenda-room-number-3 { --room-accent:#c5a9ff; --room-tint:#302747; }
+  #technical-program .agenda-room-number-4 { --room-accent:#f6c477; --room-tint:#3c3023; }
+  #technical-program .agenda-room-number-5 { --room-accent:#f3a5b9; --room-tint:#3b2739; }
+  #technical-program .agenda-room { border-left:4px solid var(--room-accent); }
+  #technical-program .agenda-room-heading { background:var(--room-tint); }
+  #technical-program .agenda-room .agenda-room-location { color:var(--room-accent); }
+  #technical-program .agenda-room .agenda-track { color:#f1f5fc; }
+  #technical-program .agenda-room .agenda-paper-id,
+  #technical-program .agenda-room .agenda-chairs strong,
+  #technical-program .agenda-room .agenda-room-body h5,
+  #technical-program .agenda-room .agenda-room-return a { color:var(--room-accent); }
+  #technical-program .agenda-room-nav a { background:var(--room-tint); border-color:var(--room-accent); color:var(--room-accent); }
+  #technical-program .agenda-room-nav a:hover,
+  #technical-program .agenda-room-nav a:focus-visible { background:var(--room-accent); color:#101827; outline-color:var(--room-accent); }
+  #technical-program .agenda-room:target { border-color:var(--room-accent); box-shadow:0 0 0 2px var(--room-accent); }
+  #technical-program .agenda-keynote { background:#302747; border-left:4px solid #c5a9ff; }
+  #technical-program .agenda-keynote .agenda-kicker { display:block; color:#d4bcff; font-size:.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  #technical-program .agenda-break { background:#17302d; border-left:4px solid #70dcc4; color:#d6eee7; }
+  #technical-program .agenda-ceremony, #technical-program .agenda-social { background:#362c22; border-left:4px solid #f6c477; color:#f8e7cc; }
+  #technical-program .agenda-registration { border-left:4px solid #8cc7ff; }
+}
