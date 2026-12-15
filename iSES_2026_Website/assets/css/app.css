@@ -1972,3 +1972,586 @@ tr:last-child td{
   #technical-program .agenda-ceremony, #technical-program .agenda-social { background:#362c22; border-left:4px solid #f6c477; color:#f8e7cc; }
   #technical-program .agenda-registration { border-left:4px solid #8cc7ff; }
 }
+
+/* ==================================================
+   HOMEPAGE — INAUGURATION INVITATION
+   ================================================== */
+
+.home-invite {
+  padding: 15px 0 25px;
+}
+
+.home-invite__card {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+
+  padding: 25px 35px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(224, 188, 116, 0.10),
+      transparent 65%
+    ),
+    linear-gradient(135deg, #1b293f, #131b2c);
+
+  border: 1px solid rgba(224, 188, 116, 0.35);
+  border-left: 4px solid #d4ae65;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Official invitation preview */
+
+.home-invite__preview {
+  position: relative;
+  display: block;
+  padding: 5px;
+
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  transition: transform 0.25s ease;
+}
+
+.home-invite__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.home-invite__preview:hover {
+  transform: translateY(-4px);
+}
+
+.home-invite__zoom {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 6px 12px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+
+  border-radius: 20px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Invitation content */
+
+.home-invite__eyebrow {
+  color: #e6c683;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.home-invite__content h2 {
+  color: #f3dca8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+
+  margin: 12px 0;
+}
+
+.home-invite__subtitle {
+  color: #cbd8eb;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Date, time and venue */
+
+.home-invite__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+
+  padding: 15px 0;
+
+  border-top: 1px solid rgba(224, 188, 116, 0.2);
+  border-bottom: 1px solid rgba(224, 188, 116, 0.2);
+
+  color: #f0f4fc;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.home-invite__message {
+  color: #e6c683;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  margin: 18px 0;
+}
+
+/* Action links */
+
+.home-invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.home-invite__btn {
+  display: inline-block;
+  padding: 12px 20px;
+
+  background: linear-gradient(135deg, #f1d597, #d4ae65);
+  color: #172235 !important;
+
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none !important;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.home-invite__btn:hover {
+  box-shadow: 0 0 20px rgba(224, 188, 116, 0.3);
+}
+
+.home-invite__download {
+  color: #9ecbff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-invite__download:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   FULL-SCREEN INVITATION VIEWER
+   ================================================== */
+
+.invite-viewer {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  padding: 20px;
+  background: rgba(5, 9, 18, 0.96);
+
+  overflow-y: auto;
+}
+
+.invite-viewer:target {
+  display: block;
+}
+
+.invite-viewer__panel {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Viewer toolbar */
+
+.invite-viewer__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 15px 20px;
+  margin-bottom: 20px;
+
+  background: #1b293f;
+  border: 1px solid #34445d;
+  border-radius: 8px;
+}
+
+.invite-viewer__toolbar h2 {
+  color: #f3dca8;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.invite-viewer__controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.invite-viewer__controls a {
+  color: #e5edf9;
+  text-decoration: none;
+}
+
+.invite-viewer__close {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  background: #34445d;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.invite-viewer__close:hover {
+  background: #963c49;
+}
+
+/* Display both pages side by side */
+
+.invite-viewer__pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.invite-viewer__pages figure {
+  margin: 0;
+}
+
+.invite-viewer__pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.invite-viewer__pages figcaption {
+  text-align: center;
+  color: #c4d2e6;
+  font-size: 0.95rem;
+  padding: 12px;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 768px) {
+
+  .home-invite__card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 25px 20px;
+    text-align: center;
+  }
+
+  .home-invite__preview {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .home-invite__details,
+  .home-invite__actions {
+    justify-content: center;
+  }
+
+  .invite-viewer__pages {
+    grid-template-columns: 1fr;
+  }
+
+  .invite-viewer {
+    padding: 10px;
+  }
+}
+
+.home-invite a:focus-visible,
+.invite-viewer a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-invite__preview,
+  .home-invite__btn {
+    transition: none;
+  }
+
+  .home-invite__preview:hover {
+    transform: none;
+  }
+}
+
+/* ==================================================
+   PANEL DISCUSSION
+   ================================================== */
+
+.panel-hero {
+  position: relative;
+  overflow: hidden;
+
+  padding: 45px 30px;
+  margin: 10px 0 40px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(212, 174, 101, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #1b3049, #141d30);
+
+  border: 1px solid rgba(212, 174, 101, 0.35);
+  border-top: 4px solid #d4ae65;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.panel-hero__eyebrow {
+  color: #8cc7ff;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+
+  margin-bottom: 16px;
+}
+
+.panel-hero__title {
+  color: #f3dca8 !important;
+
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+
+  max-width: 950px;
+  margin: 0 auto 15px;
+}
+
+.panel-hero__subtitle {
+  color: #b8c8df;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+
+/* ==================================================
+   PANELIST GRID
+   ================================================== */
+
+.panel-section {
+  margin: 30px 0;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+
+  margin: 25px 0;
+}
+
+.panel-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 25px 18px;
+
+  background: linear-gradient(145deg, #1b293e, #151e30);
+
+  border: 1px solid #34445d;
+  border-radius: 12px;
+
+  text-align: center;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.panel-person:hover {
+  transform: translateY(-5px);
+  border-color: #d4ae65;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Panelist photographs */
+
+.panel-person__image-wrap {
+  width: 160px;
+  height: 160px;
+
+  padding: 4px;
+  margin: 0 auto 20px;
+
+  background: #263b55;
+
+  border: 2px solid rgba(212, 174, 101, 0.65);
+  border-radius: 50%;
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.panel-person__image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+
+  border-radius: 50%;
+}
+
+.panel-person__placeholder {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  background: #263b55;
+  color: #8cc7ff;
+
+  font-size: 3rem;
+  font-weight: 700;
+
+  border-radius: 50%;
+}
+
+
+/* Panelist details */
+
+.panel-person__content {
+  flex: 1;
+}
+
+.panel-person__name {
+  color: #8cc7ff !important;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  margin: 0 0 10px;
+}
+
+.panel-person__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.panel-person__name a:hover {
+  color: #f3dca8;
+}
+
+.panel-person__affiliation {
+  color: #c2d0e4;
+
+  font-size: 0.95rem;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* ==================================================
+   PROGRAM SCHEDULE BUTTON
+   ================================================== */
+
+.panel-footer {
+  text-align: center;
+  margin: 35px 0 15px;
+}
+
+.panel-program-btn {
+  display: inline-block;
+
+  padding: 12px 24px;
+
+  background: #203954;
+  color: #e8eef8 !important;
+
+  border: 1px solid #466584;
+  border-radius: 7px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  text-decoration: none !important;
+
+  transition: background 0.2s ease;
+}
+
+.panel-program-btn:hover {
+  background: #345675;
+}
+
+.panel-person a:focus-visible,
+.panel-program-btn:focus-visible {
+  outline: 3px solid #f3dca8;
+  outline-offset: 4px;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+  .panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-hero {
+    padding: 30px 18px;
+  }
+
+  .panel-person__image-wrap {
+    width: 140px;
+    height: 140px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .panel-person,
+  .panel-program-btn {
+    transition: none;
+  }
+
+  .panel-person:hover {
+    transform: none;
+  }
+
+}
